@@ -1,0 +1,30 @@
+{
+  "name": "next-remotion-infrastructure",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "remotion:studio": "remotion studio src/remotion/index.ts",
+    "remotion:compositions": "remotion compositions src/remotion/index.ts",
+    "remotion:render": "remotion render src/remotion/index.ts sample-video out/sample-video.mp4",
+    "remotion:render:still": "remotion still src/remotion/index.ts sample-video out/sample-frame.png --frame=45"
+  },
+  "dependencies": {
+    "@remotion/player": "latest",
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "remotion": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "typescript": "latest"
+  }
+}
