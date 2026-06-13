@@ -2,26 +2,36 @@
 
 import {Player} from '@remotion/player';
 import {SampleVideo, type SampleVideoProps} from '@/remotion/sample-video';
-import {compositionConfig} from '@/remotion/compositions';
+import {WisprFlowDownload} from '@/remotion/compositions/WisprFlowDownload';
+import {
+  compositionConfig,
+  wisprFlowDownloadConfig,
+  type WisprFlowDownloadProps
+} from '@/remotion/compositions';
 
 type CompositionPreviewProps = {
-  inputProps: SampleVideoProps;
+  selectedCompositionId: 'sample-video' | 'wispr-flow-download';
+  inputProps: SampleVideoProps | WisprFlowDownloadProps;
 };
 
-export function CompositionPreview({inputProps}: CompositionPreviewProps) {
+export function CompositionPreview({selectedCompositionId, inputProps}: CompositionPreviewProps) {
+  const isWisprFlow = selectedCompositionId === 'wispr-flow-download';
+  const currentComponent = isWisprFlow ? WisprFlowDownload : SampleVideo;
+  const config = isWisprFlow ? wisprFlowDownloadConfig : compositionConfig;
+
   return (
     <div className="preview-grid">
       <div className="player-frame">
         <Player
-          component={SampleVideo}
+          component={currentComponent as any}
           inputProps={inputProps}
-          durationInFrames={compositionConfig.durationInFrames}
-          fps={compositionConfig.fps}
-          compositionWidth={compositionConfig.width}
-          compositionHeight={compositionConfig.height}
+          durationInFrames={config.durationInFrames}
+          fps={config.fps}
+          compositionWidth={config.width}
+          compositionHeight={config.height}
           controls
           loop
-          style={{width: '100%'}}
+          style={{width: '100%', borderRadius: '8px', overflow: 'hidden'}}
         />
       </div>
       <aside className="side-panel">
@@ -29,15 +39,20 @@ export function CompositionPreview({inputProps}: CompositionPreviewProps) {
         <dl>
           <div>
             <dt>Composition ID</dt>
-            <dd>{compositionConfig.id}</dd>
+            <dd>{config.id}</dd>
           </div>
           <div>
             <dt>Duration</dt>
-            <dd>{compositionConfig.durationInFrames} frames</dd>
+            <dd>{config.durationInFrames} frames ({Math.round(config.durationInFrames / config.fps)}s)</dd>
           </div>
           <div>
             <dt>Output command</dt>
-            <dd className="command">npm run remotion:render</dd>
+            <dd className="command" style={{ fontSize: '11px', whiteSpace: 'nowrap' }}>
+              {isWisprFlow 
+                ? `npx remotion render src/remotion/index.ts ${config.id} out/wispr-flow-${(inputProps as WisprFlowDownloadProps).platform}.mp4 --props='{"platform":"${(inputProps as WisprFlowDownloadProps).platform}"}'`
+                : 'npm run remotion:render'
+              }
+            </dd>
           </div>
           <div>
             <dt>Studio command</dt>
@@ -48,3 +63,4 @@ export function CompositionPreview({inputProps}: CompositionPreviewProps) {
     </div>
   );
 }
+
