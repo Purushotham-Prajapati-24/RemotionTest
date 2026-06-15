@@ -47,8 +47,8 @@ export function CompositionPreview({selectedCompositionId, inputProps}: Composit
           </div>
           <div>
             <dt>Output command</dt>
-            <dd className="command" style={{ fontSize: '11px', whiteSpace: 'nowrap' }}>
-              {isWisprFlow 
+            <dd className="command" style={{fontSize: '11px'}}>
+              {isWisprFlow
                 ? `npx remotion render src/remotion/index.ts ${config.id} out/wispr-flow-${(inputProps as WisprFlowDownloadProps).platform}.mp4 --props='{"platform":"${(inputProps as WisprFlowDownloadProps).platform}"}'`
                 : 'npm run remotion:render'
               }
